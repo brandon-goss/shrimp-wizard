@@ -1,2 +1,2 @@
-# shrimp-wizard
+# Shrimp Wizard the Game
 
