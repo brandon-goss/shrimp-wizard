@@ -1,0 +1,459 @@
+[gd_scene format=3 uid="uid://b2losqfbeemaq"]
+
+[ext_resource type="Script" uid="uid://btq4k6b1pgu6n" path="res://pause_menu/scripts/pause_menu.gd" id="1_rd7dy"]
+[ext_resource type="PackedScene" uid="uid://3oweeoxco11j" path="res://pause_menu/map_node.tscn" id="2_rd7dy"]
+[ext_resource type="Script" uid="uid://cbtb6h6hwcbsx" path="res://pause_menu/scripts/abilities_list.gd" id="3_b4s0c"]
+[ext_resource type="Texture2D" uid="uid://dcmw1trvl2ndo" path="res://player/sprites/abilities.png" id="4_s1glv"]
+
+[sub_resource type="FontVariation" id="FontVariation_wi45w"]
+spacing_glyph = 4
+
+[sub_resource type="Gradient" id="Gradient_rd7dy"]
+offsets = PackedFloat32Array(0, 0.50621456, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.17206639, 0.61888754, 1, 1, 0.08235294, 0, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_enn2k"]
+gradient = SubResource("Gradient_rd7dy")
+width = 5
+height = 5
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[sub_resource type="Animation" id="Animation_uwtdo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_b4s0c"]
+resource_name = "default"
+length = 0.7
+loop_mode = 2
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("TextureRect:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(0.5686275, 0.627451, 1, 0.5058824)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_s1glv"]
+_data = {
+&"RESET": SubResource("Animation_uwtdo"),
+&"default": SubResource("Animation_b4s0c")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_enn2k"]
+atlas = ExtResource("4_s1glv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wn31l"]
+atlas = ExtResource("4_s1glv")
+region = Rect2(96, 32, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b0obc"]
+atlas = ExtResource("4_s1glv")
+region = Rect2(64, 64, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cux0y"]
+atlas = ExtResource("4_s1glv")
+region = Rect2(0, 96, 32, 32)
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=589621302]
+process_mode = 3
+script = ExtResource("1_rd7dy")
+
+[node name="Control" type="Control" parent="." unique_id=207291271]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1313174833]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15686275, 0.15686275, 0.15686275, 0.6392157)
+
+[node name="ColorRect2" type="ColorRect" parent="Control" unique_id=1540923149]
+custom_minimum_size = Vector2(0, 43)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 43.0
+grow_horizontal = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="Control/ColorRect2" unique_id=646441432]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -158.0
+offset_top = -5.5
+offset_right = -20.0
+offset_bottom = 5.5
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.4335518, 0.49073628, 0.7357023, 1)
+theme_override_fonts/font = SubResource("FontVariation_wi45w")
+text = "PAUSED"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="PauseScreen" type="Control" parent="Control" unique_id=1679994402]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Map" type="Control" parent="Control/PauseScreen" unique_id=1972964508]
+anchors_preset = 0
+offset_left = 128.0
+offset_top = 5.0
+offset_right = 460.0
+offset_bottom = 199.0
+
+[node name="MapNode" parent="Control/PauseScreen/Map" unique_id=1419133791 instance=ExtResource("2_rd7dy")]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 54.0
+offset_right = 40.0
+offset_bottom = 68.0
+linked_scene = "uid://8wdogipr8ddt"
+entrances_right = Array[float]([6.6000004])
+
+[node name="MapNode2" parent="Control/PauseScreen/Map" unique_id=382378045 instance=ExtResource("2_rd7dy")]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 58.0
+offset_right = 128.0
+offset_bottom = 83.0
+linked_scene = "uid://du6ghkre5vb17"
+entrances_right = Array[float]([20.0])
+entrances_left = Array[float]([3.4])
+
+[node name="MapNode3" parent="Control/PauseScreen/Map" unique_id=718168886 instance=ExtResource("2_rd7dy")]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 56.0
+offset_right = 56.0
+offset_bottom = 66.0
+linked_scene = "uid://cwobqfd4cvxag"
+entrances_right = Array[float]([5.0])
+entrances_left = Array[float]([5.0])
+
+[node name="MapNode4" parent="Control/PauseScreen/Map" unique_id=929967798 instance=ExtResource("2_rd7dy")]
+layout_mode = 0
+offset_left = 58.0
+offset_top = 56.0
+offset_right = 79.0
+offset_bottom = 66.0
+linked_scene = "uid://ce3wjv0cfxjgi"
+entrances_right = Array[float]([5.0])
+entrances_left = Array[float]([5.0])
+
+[node name="PlayerIndicator" type="Control" parent="Control/PauseScreen/Map" unique_id=1493347469]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 24.0
+offset_right = 30.0
+offset_bottom = 24.0
+
+[node name="TextureRect" type="TextureRect" parent="Control/PauseScreen/Map/PlayerIndicator" unique_id=1715782371]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+texture = SubResource("GradientTexture2D_enn2k")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Control/PauseScreen/Map/PlayerIndicator" unique_id=635642943]
+libraries/ = SubResource("AnimationLibrary_s1glv")
+autoplay = &"default"
+
+[node name="Label" type="Label" parent="Control/PauseScreen" unique_id=585580141]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 5.0
+offset_right = 79.0
+offset_bottom = 16.0
+text = "Abilities"
+
+[node name="Label2" type="Label" parent="Control/PauseScreen" unique_id=848062670]
+layout_mode = 0
+offset_left = 128.0
+offset_top = 5.0
+offset_right = 149.0
+offset_bottom = 16.0
+text = "MAP"
+
+[node name="SystemMenuButton" type="Button" parent="Control/PauseScreen" unique_id=842661573]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -113.0
+offset_top = -24.0
+offset_right = -17.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "System"
+
+[node name="DebugMenuButton" type="Button" parent="Control/PauseScreen" unique_id=1746114762]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -214.0
+offset_top = -24.0
+offset_right = -118.0
+offset_bottom = -5.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "DEBUG"
+
+[node name="AbilitiesList" type="VBoxContainer" parent="Control/PauseScreen" unique_id=1348042233]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 25.0
+offset_right = 47.0
+offset_bottom = 57.0
+script = ExtResource("3_b4s0c")
+
+[node name="AbilityDash" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=981484108]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_enn2k")
+stretch_mode = 3
+
+[node name="AbilityDoubleJump" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=1998513199]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_wn31l")
+stretch_mode = 3
+
+[node name="AbilityGroundSlam" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=670307438]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_b0obc")
+stretch_mode = 3
+
+[node name="AbilityMorphRoll" type="TextureRect" parent="Control/PauseScreen/AbilitiesList" unique_id=655761596]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = SubResource("AtlasTexture_cux0y")
+stretch_mode = 3
+
+[node name="SystemScreen" type="Control" parent="Control" unique_id=1687321022]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 43.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/SystemScreen" unique_id=967615424]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -134.0
+offset_top = 22.0
+offset_right = 134.0
+offset_bottom = 222.0
+grow_horizontal = 2
+theme_override_constants/separation = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/SystemScreen/VBoxContainer" unique_id=78928321]
+layout_mode = 2
+
+[node name="BackToMapButton" type="Button" parent="Control/SystemScreen/VBoxContainer/HBoxContainer" unique_id=2058606933]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Back to MAP"
+
+[node name="BackToTitleButton" type="Button" parent="Control/SystemScreen/VBoxContainer/HBoxContainer" unique_id=1436132872]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "BACK TO TITLE"
+
+[node name="Label" type="Label" parent="Control/SystemScreen/VBoxContainer" unique_id=1742009476]
+layout_mode = 2
+text = "Audio Levels"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Control/SystemScreen/VBoxContainer" unique_id=261552212]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/SystemScreen/VBoxContainer/HBoxContainer2" unique_id=771493218]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "Music"
+
+[node name="MusicSlider" type="HSlider" parent="Control/SystemScreen/VBoxContainer/HBoxContainer2" unique_id=1842277928]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="Control/SystemScreen/VBoxContainer" unique_id=1865044996]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/SystemScreen/VBoxContainer/HBoxContainer3" unique_id=661741611]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "SFX"
+
+[node name="SFXSlider" type="HSlider" parent="Control/SystemScreen/VBoxContainer/HBoxContainer3" unique_id=911504372]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="Control/SystemScreen/VBoxContainer" unique_id=1552156044]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/SystemScreen/VBoxContainer/HBoxContainer4" unique_id=712053950]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+text = "UI"
+
+[node name="UISlider" type="HSlider" parent="Control/SystemScreen/VBoxContainer/HBoxContainer4" unique_id=538000946]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 1.0
+step = 0.05
+value = 0.5
+
+[node name="DebugScreen" type="Control" parent="Control" unique_id=1703400279]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/DebugScreen" unique_id=872216840]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -85.0
+offset_right = 34.0
+offset_bottom = -74.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Debug Menu"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/DebugScreen" unique_id=612096193]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -129.0
+offset_top = 84.0
+offset_right = 130.0
+offset_bottom = 151.0
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/DebugScreen/HBoxContainer" unique_id=665084226]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/DebugScreen/HBoxContainer/VBoxContainer" unique_id=925190647]
+layout_mode = 2
+text = "Player"
+horizontal_alignment = 1
+
+[node name="RadioPlayerDebug" type="CheckButton" parent="Control/DebugScreen/HBoxContainer/VBoxContainer" unique_id=1617942984]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Player Debug"
+
+[node name="RadioInvulnerable" type="CheckButton" parent="Control/DebugScreen/HBoxContainer/VBoxContainer" unique_id=2112762150]
+unique_name_in_owner = true
+layout_mode = 2
+text = "invulnerable"
+
+[node name="AbilityVbox" type="VBoxContainer" parent="Control/DebugScreen/HBoxContainer" unique_id=376878373]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/DebugScreen/HBoxContainer/AbilityVbox" unique_id=976443019]
+layout_mode = 2
+text = "Abilities"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RadioDoubleJump" type="CheckButton" parent="Control/DebugScreen/HBoxContainer/AbilityVbox" unique_id=288515040]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Double Jump"
+
+[node name="RadioDash" type="CheckButton" parent="Control/DebugScreen/HBoxContainer/AbilityVbox" unique_id=1243239875]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Dash"
+
+[node name="RadioGroundSlam" type="CheckButton" parent="Control/DebugScreen/HBoxContainer/AbilityVbox" unique_id=674919086]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ground Slam"
+
+[node name="RadioCrawl" type="CheckButton" parent="Control/DebugScreen/HBoxContainer/AbilityVbox" unique_id=1110219254]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Crawl/Roll"

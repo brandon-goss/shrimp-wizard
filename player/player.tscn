@@ -1,0 +1,642 @@
+[gd_scene format=3 uid="uid://ctocvndlu4gen"]
+
+[ext_resource type="Script" uid="uid://ca0yap7di5u73" path="res://player/scripts/player.gd" id="1_oul6g"]
+[ext_resource type="Script" uid="uid://r1fcalndt6iv" path="res://player/states/idle.gd" id="2_rkbax"]
+[ext_resource type="Script" uid="uid://2kcnqevvg5ph" path="res://player/states/look_up.gd" id="3_2ieo8"]
+[ext_resource type="Script" uid="uid://bw6q2py20qjke" path="res://player/states/run.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://b5t4c67pgbsi8" path="res://player/states/jump.gd" id="4_yw30f"]
+[ext_resource type="Script" uid="uid://c0ac3ql7v8lox" path="res://player/states/fall.gd" id="5_qjkh3"]
+[ext_resource type="Script" uid="uid://bhnlo8620sbed" path="res://player/states/crouch.gd" id="6_g6k8r"]
+[ext_resource type="Texture2D" uid="uid://fl18f81l8xvo" path="res://player/sprites/shrimp_wizard_sprite.png" id="7_boad6"]
+[ext_resource type="PackedScene" uid="uid://bnbl1q50bemml" path="res://player/input_hints.tscn" id="8_rgyib"]
+[ext_resource type="Script" uid="uid://g2buib4qa0th" path="res://player/states/attack.gd" id="8_wodsf"]
+[ext_resource type="Script" uid="uid://cur3hgcr2ya8h" path="res://player/scripts/input_hints_tutorial.gd" id="9_2ieo8"]
+[ext_resource type="Texture2D" uid="uid://nbx45b2if46r" path="res://player/sprites/input_icons.png" id="9_8t03j"]
+[ext_resource type="Script" uid="uid://do15r4q55eyuh" path="res://player/scripts/player_camera.gd" id="9_ebec5"]
+[ext_resource type="Script" uid="uid://busc15fthbafw" path="res://player/states/take_damage.gd" id="9_tqiix"]
+[ext_resource type="Texture2D" uid="uid://b6k2blihvtnoq" path="res://player/sprites/weapon_smears.png" id="10_32hag"]
+[ext_resource type="Script" uid="uid://chj0xvasjutmm" path="res://player/states/death.gd" id="10_e7oew"]
+[ext_resource type="Script" uid="uid://5f4xq0ysrhcm" path="res://player/states/dash.gd" id="11_x7c3f"]
+[ext_resource type="Script" uid="uid://dofm5rwmyan2v" path="res://player/states/ground_slam.gd" id="12_s7qer"]
+[ext_resource type="Script" uid="uid://2dtsa3o4t3f3" path="res://player/scripts/player_sprite.gd" id="13_bjvpn"]
+[ext_resource type="Script" uid="uid://lbpqbk1ci4im" path="res://player/states/ball.gd" id="13_g4c7l"]
+[ext_resource type="Script" uid="uid://cwt1ywjjgdal7" path="res://general/scripts/attack_area.gd" id="13_yllr7"]
+[ext_resource type="Script" uid="uid://bwneeloy72gox" path="res://general/scripts/damage_area.gd" id="16_32hag"]
+[ext_resource type="AudioStream" uid="uid://bk6d08h02gehm" path="res://general/audio/jump.wav" id="19_65viv"]
+[ext_resource type="AudioStream" uid="uid://8w72eao75sme" path="res://general/audio/land.wav" id="20_x7c3f"]
+
+[sub_resource type="Gradient" id="Gradient_boad6"]
+offsets = PackedFloat32Array(0, 0.6608694)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_enn2k"]
+gradient = SubResource("Gradient_boad6")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_boad6"]
+radius = 8.0
+height = 33.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rgyib"]
+radius = 7.0
+height = 25.0
+
+[sub_resource type="Animation" id="Animation_boad6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:show_behind_parent")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/AttackSprite2D:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D/AttackSprite2D:frame_coords")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Sprite2D:frame_coords")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_tqiix"]
+resource_name = "attack"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/AttackSprite2D:show_behind_parent")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [false, true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/AttackSprite2D:frame_coords")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame_coords")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 2), Vector2i(4, 3), Vector2i(5, 3)]
+}
+
+[sub_resource type="Animation" id="Animation_e7oew"]
+resource_name = "attack_2"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D/AttackSprite2D:show_behind_parent")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D/AttackSprite2D:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Sprite2D/AttackSprite2D:frame_coords")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Sprite2D:frame_coords")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [Vector2i(5, 3), Vector2i(4, 3), Vector2i(0, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_g4c7l"]
+resource_name = "ball"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(6, 0), Vector2i(7, 0), Vector2i(8, 0), Vector2i(9, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_hg6s5"]
+resource_name = "crouch"
+length = 0.2
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(10, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_x7c3f"]
+resource_name = "dash"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_65viv"]
+resource_name = "death"
+length = 1.4
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 1.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 0, 0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:frame_coords")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(2, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_s7qer"]
+resource_name = "ground_slam"
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(11, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_rgyib"]
+resource_name = "idle"
+length = 0.5
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(0, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_8t03j"]
+resource_name = "jump"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.5, 0.6, 0.65),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2i(0, 1), Vector2i(1, 1), Vector2i(2, 1), Vector2i(3, 1), Vector2i(4, 1), Vector2i(5, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ebec5"]
+resource_name = "look_up"
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(1, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_2ieo8"]
+resource_name = "run"
+length = 0.6
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.4, 0.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c35mf"]
+resource_name = "take_damage"
+length = 0.3
+step = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2i(2, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hg6s5"]
+_data = {
+&"RESET": SubResource("Animation_boad6"),
+&"attack": SubResource("Animation_tqiix"),
+&"attack_2": SubResource("Animation_e7oew"),
+&"ball": SubResource("Animation_g4c7l"),
+&"crouch": SubResource("Animation_hg6s5"),
+&"dash": SubResource("Animation_x7c3f"),
+&"death": SubResource("Animation_65viv"),
+&"ground_slam": SubResource("Animation_s7qer"),
+&"idle": SubResource("Animation_rgyib"),
+&"jump": SubResource("Animation_8t03j"),
+&"look_up": SubResource("Animation_ebec5"),
+&"run": SubResource("Animation_2ieo8"),
+&"take_damage": SubResource("Animation_c35mf")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi45w"]
+size = Vector2(20, 4)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s7qer"]
+size = Vector2(26, 8)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kb6p2"]
+size = Vector2(51, 10)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4c7l"]
+size = Vector2(26, 38)
+
+[node name="Player" type="CharacterBody2D" unique_id=126383117 groups=["Player"]]
+z_index = 2
+collision_layer = 16
+collision_mask = 3
+floor_snap_length = 4.0
+script = ExtResource("1_oul6g")
+max_dash_count = 3
+max_jump_count = 1000
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1028030036]
+visible = false
+position = Vector2(0, -20)
+color = Color(1, 0.90666974, 0.5966233, 1)
+energy = 0.3
+texture = SubResource("GradientTexture2D_enn2k")
+
+[node name="States" type="Node" parent="." unique_id=969616751]
+
+[node name="Idle" type="Node" parent="States" unique_id=900064179]
+unique_name_in_owner = true
+script = ExtResource("2_rkbax")
+
+[node name="LookUp" type="Node" parent="States" unique_id=811408169]
+unique_name_in_owner = true
+script = ExtResource("3_2ieo8")
+
+[node name="Run" type="Node" parent="States" unique_id=839659339]
+unique_name_in_owner = true
+script = ExtResource("3_g1dw6")
+
+[node name="Jump" type="Node" parent="States" unique_id=362942813]
+unique_name_in_owner = true
+script = ExtResource("4_yw30f")
+
+[node name="Fall" type="Node" parent="States" unique_id=533835430]
+unique_name_in_owner = true
+script = ExtResource("5_qjkh3")
+
+[node name="Crouch" type="Node" parent="States" unique_id=1973579739]
+unique_name_in_owner = true
+script = ExtResource("6_g6k8r")
+
+[node name="Attack" type="Node" parent="States" unique_id=1802878382]
+unique_name_in_owner = true
+script = ExtResource("8_wodsf")
+
+[node name="TakeDamage" type="Node" parent="States" unique_id=1038941248]
+unique_name_in_owner = true
+script = ExtResource("9_tqiix")
+
+[node name="Death" type="Node" parent="States" unique_id=1154915760]
+unique_name_in_owner = true
+script = ExtResource("10_e7oew")
+
+[node name="Dash" type="Node" parent="States" unique_id=367965322]
+unique_name_in_owner = true
+script = ExtResource("11_x7c3f")
+
+[node name="GroundSlam" type="Node" parent="States" unique_id=969410007]
+unique_name_in_owner = true
+script = ExtResource("12_s7qer")
+velocity = 600.0
+
+[node name="Ball" type="Node" parent="States" unique_id=1069183907]
+unique_name_in_owner = true
+script = ExtResource("13_g4c7l")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=731592027]
+position = Vector2(0, -32)
+texture = ExtResource("7_boad6")
+hframes = 12
+vframes = 6
+script = ExtResource("13_bjvpn")
+
+[node name="AttackSprite2D" type="Sprite2D" parent="Sprite2D" unique_id=274375671]
+unique_name_in_owner = true
+visible = false
+position = Vector2(15, 16)
+texture = ExtResource("10_32hag")
+hframes = 8
+
+[node name="CollisionStand" type="CollisionShape2D" parent="." unique_id=81678608]
+position = Vector2(0, -16.5)
+shape = SubResource("CapsuleShape2D_boad6")
+debug_color = Color(0, 0.6, 0.69803923, 0.2627451)
+
+[node name="CollisionCrouch" type="CollisionShape2D" parent="." unique_id=1922145670]
+position = Vector2(0, -12.5)
+shape = SubResource("CapsuleShape2D_rgyib")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0.2627451)
+
+[node name="Label" type="Label" parent="." unique_id=35820047]
+visible = false
+offset_left = -46.0
+offset_top = -66.0
+offset_right = 46.0
+offset_bottom = -52.0
+theme_override_font_sizes/font_size = 10
+text = "label"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1092796632]
+libraries/ = SubResource("AnimationLibrary_hg6s5")
+autoplay = &"idle"
+
+[node name="OneWayPlatformShapecast" type="ShapeCast2D" parent="." unique_id=788738414]
+visible = false
+position = Vector2(0, -5)
+enabled = false
+shape = SubResource("RectangleShape2D_wi45w")
+target_position = Vector2(0, 8)
+max_results = 12
+collision_mask = 2
+
+[node name="GroundSlamShapecast" type="ShapeCast2D" parent="." unique_id=768026664]
+position = Vector2(0, -5)
+enabled = false
+shape = SubResource("RectangleShape2D_s7qer")
+target_position = Vector2(0, 18)
+max_results = 12
+collision_mask = 192
+collide_with_areas = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2105615264]
+position = Vector2(0, -29)
+script = ExtResource("9_ebec5")
+
+[node name="InputHintsB" parent="." unique_id=741852072 instance=ExtResource("8_rgyib")]
+position = Vector2(0, -61)
+
+[node name="InputHints" type="Node2D" parent="." unique_id=196662139]
+visible = false
+position = Vector2(0, -54)
+script = ExtResource("9_2ieo8")
+
+[node name="Sprite2D" type="Sprite2D" parent="InputHints" unique_id=1078133855]
+texture = ExtResource("9_8t03j")
+hframes = 16
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1311193285]
+unique_name_in_owner = true
+visible = false
+position = Vector2(0, -16)
+collision_layer = 0
+collision_mask = 96
+script = ExtResource("13_yllr7")
+metadata/_custom_type_script = "uid://cwt1ywjjgdal7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=402518326]
+position = Vector2(26, 0)
+shape = SubResource("RectangleShape2D_kb6p2")
+debug_color = Color(0.70196074, 0, 0.001221062, 0.41960785)
+
+[node name="GroundSlamAttackArea" type="Area2D" parent="." unique_id=169474234]
+unique_name_in_owner = true
+visible = false
+collision_layer = 0
+collision_mask = 96
+monitorable = false
+script = ExtResource("13_yllr7")
+metadata/_custom_type_script = "uid://cwt1ywjjgdal7"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GroundSlamAttackArea" unique_id=1642998779]
+position = Vector2(0, -14)
+shape = SubResource("RectangleShape2D_g4c7l")
+debug_color = Color(0.70196074, 0, 0.001221062, 0.41960785)
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=1239738204]
+unique_name_in_owner = true
+visible = false
+collision_layer = 16
+collision_mask = 0
+script = ExtResource("16_32hag")
+metadata/_custom_type_script = "uid://bwneeloy72gox"
+
+[node name="DAStand" type="CollisionShape2D" parent="DamageArea" unique_id=1631167802]
+position = Vector2(0, -16.5)
+shape = SubResource("CapsuleShape2D_boad6")
+debug_color = Color(0, 0.6, 0.69803923, 0.2627451)
+
+[node name="DACrouch" type="CollisionShape2D" parent="DamageArea" unique_id=103175143]
+position = Vector2(0, -12.5)
+shape = SubResource("CapsuleShape2D_rgyib")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 0.2627451)
+
+[node name="AudioStreams" type="Node2D" parent="." unique_id=844074572]
+position = Vector2(0, -24)
+
+[node name="JumpAudio" type="AudioStreamPlayer2D" parent="AudioStreams" unique_id=1874880459]
+unique_name_in_owner = true
+stream = ExtResource("19_65viv")
+bus = &"SFX"
+
+[node name="LandAudio" type="AudioStreamPlayer2D" parent="AudioStreams" unique_id=588796889]
+unique_name_in_owner = true
+stream = ExtResource("20_x7c3f")
+bus = &"SFX"
+
+[node name="BallRays" type="Node2D" parent="." unique_id=451260739]
+
+[node name="BallRayUp" type="RayCast2D" parent="BallRays" unique_id=1645789271]
+unique_name_in_owner = true
+position = Vector2(0, -4)
+enabled = false
+exclude_parent = false
+target_position = Vector2(0, -30)
+hit_from_inside = true
+
+[node name="BallRayDown" type="RayCast2D" parent="BallRays" unique_id=253087868]
+unique_name_in_owner = true
+position = Vector2(0, -1)
+enabled = false
+exclude_parent = false
+target_position = Vector2(0, 6)
+collision_mask = 3
+hit_from_inside = true

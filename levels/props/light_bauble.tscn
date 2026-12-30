@@ -1,0 +1,60 @@
+[gd_scene format=3 uid="uid://cexdlhnigpcfy"]
+
+[ext_resource type="Script" uid="uid://dnabre207mfaf" path="res://levels/scripts/light_flicker.gd" id="1_p6n6k"]
+[ext_resource type="Texture2D" uid="uid://co32vq5gbahy0" path="res://levels/props/sprites/Props.png" id="1_xwqwv"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_p6n6k"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_p6n6k"]
+colors = PackedColorArray(0, 3.0298488, 3.2944162, 1, 0, 0.2998449, 0.32542938, 0.60784316)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_rjbxl"]
+gradient = SubResource("Gradient_p6n6k")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_enn2k"]
+particle_flag_disable_z = true
+direction = Vector3(0, -20, 0)
+initial_velocity_min = 15.0
+initial_velocity_max = 300.0
+angular_velocity_min = -200.00002
+angular_velocity_max = 199.99998
+gravity = Vector3(0, 98, 0)
+color_ramp = SubResource("GradientTexture1D_rjbxl")
+turbulence_enabled = true
+turbulence_influence_max = 0.3
+turbulence_initial_displacement_min = -19.999998
+turbulence_initial_displacement_max = 20.000002
+
+[sub_resource type="Gradient" id="Gradient_xwqwv"]
+offsets = PackedFloat32Array(0.084782474, 0.70434767)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_enn2k"]
+gradient = SubResource("Gradient_xwqwv")
+width = 300
+height = 300
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[node name="LightBauble" type="Node2D" unique_id=913870393]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=749403]
+position = Vector2(0, -32)
+texture = ExtResource("1_xwqwv")
+hframes = 40
+vframes = 15
+frame = 9
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=627992522]
+material = SubResource("CanvasItemMaterial_p6n6k")
+position = Vector2(-2, -48)
+amount = 3
+randomness = 1.0
+process_material = SubResource("ParticleProcessMaterial_enn2k")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1880693380]
+position = Vector2(-2, -48)
+color = Color(0, 0.4393425, 0.75034213, 1)
+texture = SubResource("GradientTexture2D_enn2k")
+script = ExtResource("1_p6n6k")

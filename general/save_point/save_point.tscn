@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://cbpjymji68udu"]
+
+[ext_resource type="Script" uid="uid://xbk7vt1kvxik" path="res://general/save_point/save_point.gd" id="1_5y7y7"]
+[ext_resource type="Texture2D" uid="uid://dr1uy1n82dib4" path="res://general/save_point/Save.png" id="1_a0gwv"]
+[ext_resource type="FontFile" uid="uid://cbq68a4yxidsv" path="res://general/fonts/PixelParade.ttf" id="3_5y7y7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enn2k"]
+size = Vector2(88, 115)
+
+[sub_resource type="Animation" id="Animation_f82ql"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-43, -145)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_5y7y7"]
+resource_name = "game_saved"
+length = 3.0000000000000004
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Label:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.3, 2.6000001, 3),
+"transitions": PackedFloat32Array(-2, -2, -2, -2, -2),
+"update": 0,
+"values": [Vector2(-43, -126), Vector2(-43, -151), Vector2(-43, -145), Vector2(-43, -145), Vector2(-43, -126)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Label:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.2, 2.6000001, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_8soah"]
+_data = {
+&"RESET": SubResource("Animation_f82ql"),
+&"game_saved": SubResource("Animation_5y7y7")
+}
+
+[sub_resource type="Gradient" id="Gradient_f82ql"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_enn2k"]
+gradient = SubResource("Gradient_f82ql")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="SavePoint" type="Node2D" unique_id=2077878463]
+script = ExtResource("1_5y7y7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=540900232]
+position = Vector2(0, -48)
+texture = ExtResource("1_a0gwv")
+hframes = 8
+vframes = 6
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1049528028]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=874416338]
+position = Vector2(0, -57.5)
+shape = SubResource("RectangleShape2D_enn2k")
+debug_color = Color(0, 0.5950001, 0.7, 0.15686275)
+
+[node name="Node2D" type="Node2D" parent="." unique_id=2141047498]
+
+[node name="Label" type="Label" parent="Node2D" unique_id=669799719]
+visible = false
+offset_left = -43.0
+offset_top = -145.0
+offset_right = 43.0
+offset_bottom = -122.0
+theme_override_colors/font_color = Color(0.772302, 0.772302, 0.772302, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("3_5y7y7")
+text = "Game Saved"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Node2D" unique_id=665677378]
+libraries/ = SubResource("AnimationLibrary_8soah")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=344618857]
+position = Vector2(14, -58)
+color = Color(0, 0.19135046, 1, 1)
+texture = SubResource("GradientTexture2D_enn2k")

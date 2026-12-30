@@ -1,0 +1,185 @@
+[gd_scene format=3 uid="uid://dbwlf0n65hl0l"]
+
+[ext_resource type="Script" uid="uid://daygriodm7dwd" path="res://00_global/player_hud/player_hud.gd" id="1_vb1bs"]
+[ext_resource type="Texture2D" uid="uid://samtj3mqbt62" path="res://00_global/player_hud/health_bar_frame.png" id="2_26715"]
+[ext_resource type="Resource" uid="uid://bw125q3uac0hl" path="res://00_global/visual_effects/hit_particle_settings/hit_wood_large.tres" id="3_26715"]
+
+[sub_resource type="Gradient" id="Gradient_tdgrf"]
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_enn2k"]
+gradient = SubResource("Gradient_tdgrf")
+height = 18
+
+[sub_resource type="Gradient" id="Gradient_4jtec"]
+colors = PackedColorArray(0.82354164, 0.22609974, 0.22609974, 1, 0.9553007, 0.3741576, 0.3741576, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wi45w"]
+gradient = SubResource("Gradient_4jtec")
+
+[sub_resource type="GDScript" id="GDScript_enn2k"]
+script/source = "extends Button
+
+@export var particle_settings : HitParticleSettings
+
+func _ready() -> void:
+	pressed.connect( _on_pressed )
+	pass
+	
+func _on_pressed() -> void:
+	var player : Node2D = get_tree().get_first_node_in_group( \"Player\" )
+	#VisualEffects.hit_particles( player.global_position, Vector2( -1, -10 ), particle_settings )
+	#VisualEffects.hit_dust( player.global_position, player.z_index )
+	#VisualEffects.camera_shake( 1 )
+	PlayerHud.show_game_over()
+	pass
+"
+
+[node name="PlayerHud" type="CanvasLayer" unique_id=155678087]
+process_mode = 3
+layer = 2
+script = ExtResource("1_vb1bs")
+
+[node name="Control" type="Control" parent="." unique_id=708607237]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="HPMarginContainer" type="MarginContainer" parent="Control" unique_id=886850236]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 38.0
+offset_bottom = 38.0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="Control/HPMarginContainer" unique_id=746239034]
+layout_mode = 2
+texture = ExtResource("2_26715")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 24
+patch_margin_top = 4
+patch_margin_right = 5
+patch_margin_bottom = 4
+axis_stretch_horizontal = 1
+
+[node name="Label" type="Label" parent="Control/HPMarginContainer/NinePatchRect" unique_id=1216166370]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = -2.5
+offset_right = 22.0
+offset_bottom = 8.5
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.5, 0.5)
+text = "80 / 100"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="HPBar" type="TextureProgressBar" parent="Control/HPMarginContainer/NinePatchRect" unique_id=1823797780]
+unique_name_in_owner = true
+show_behind_parent = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 11.0
+offset_right = -3.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 2
+value = 100.0
+rounded = true
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_enn2k")
+texture_progress = SubResource("GradientTexture2D_wi45w")
+
+[node name="Button" type="Button" parent="Control" unique_id=283928317]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = 25.0
+grow_horizontal = 0
+text = "TEST"
+script = SubResource("GDScript_enn2k")
+particle_settings = ExtResource("3_26715")
+
+[node name="GameOver" type="Control" parent="Control" unique_id=619568795]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control/GameOver" unique_id=1900422182]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7882353)
+
+[node name="Label" type="Label" parent="Control/GameOver" unique_id=619293490]
+modulate = Color(1, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -10.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2, 2)
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/GameOver" unique_id=1810781552]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = 27.0
+offset_right = 152.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LoadButton" type="Button" parent="Control/GameOver/HBoxContainer" unique_id=678628144]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Load Last Save"
+
+[node name="QuitButton" type="Button" parent="Control/GameOver/HBoxContainer" unique_id=692575404]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "QUIT TO TITLE"

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cfnhgaash8so0"]
+
+[ext_resource type="Texture2D" uid="uid://fl18f81l8xvo" path="res://player/sprites/shrimp_wizard_sprite.png" id="1_2y6re"]
+[ext_resource type="Script" uid="uid://brguc6lr68dom" path="res://general/player_spawn/player_spawn.gd" id="1_h1cw5"]
+
+[node name="PlayerSpawn" type="Node2D" unique_id=2072747935]
+z_index = 100
+script = ExtResource("1_h1cw5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1599638945]
+modulate = Color(0, 1.8247963, 0.22117843, 1)
+position = Vector2(0, -32)
+texture = ExtResource("1_2y6re")
+hframes = 12
+vframes = 6
+frame = 24

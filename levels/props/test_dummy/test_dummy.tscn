@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dg4bau03cd43x"]
+
+[ext_resource type="Script" uid="uid://baaf4jtkct53p" path="res://levels/props/test_dummy/test_dummy.gd" id="1_jfbdl"]
+[ext_resource type="Script" uid="uid://ecyubypg4ne8" path="res://00_global/visual_effects/hit_particle_settings.gd" id="2_j8duf"]
+[ext_resource type="Texture2D" uid="uid://jfl6tijrajpo" path="res://general/sprites/props_destructible.png" id="2_qitiv"]
+[ext_resource type="Script" uid="uid://bwneeloy72gox" path="res://general/scripts/damage_area.gd" id="3_j8duf"]
+[ext_resource type="Resource" uid="uid://dlgffikc71tta" path="res://00_global/visual_effects/hit_particle_settings/hit_wood_small.tres" id="3_qiu83"]
+[ext_resource type="Resource" uid="uid://b5hi0d6b05kh0" path="res://00_global/visual_effects/hit_particle_settings/hit_wood_medium.tres" id="4_qiu83"]
+[ext_resource type="AudioStream" uid="uid://dgtmbm23x6p8h" path="res://general/audio/hit.wav" id="7_dr2jp"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_qiu83"]
+load_path = "res://.godot/imported/props_destructible.png-f1d05037d5d5fd1767d271e5f5cebf40.ctex"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dr2jp"]
+atlas = SubResource("CompressedTexture2D_qiu83")
+region = Rect2(17, 10, 14, 38)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wi45w"]
+atlas = ExtResource("2_qitiv")
+region = Rect2(16, 51, 16, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_enn2k"]
+size = Vector2(14, 31)
+
+[node name="TestDummy" type="Node2D" unique_id=819441658]
+script = ExtResource("1_jfbdl")
+particles = Array[ExtResource("2_j8duf")]([ExtResource("3_qiu83"), ExtResource("4_qiu83")])
+
+[node name="BodySprite" type="Sprite2D" parent="." unique_id=1765800904]
+position = Vector2(0, -9)
+texture = SubResource("AtlasTexture_dr2jp")
+offset = Vector2(0, -19)
+
+[node name="BaseSprite" type="Sprite2D" parent="." unique_id=1835053184]
+position = Vector2(0, -6)
+texture = SubResource("AtlasTexture_wi45w")
+
+[node name="DamageArea" type="Area2D" parent="." unique_id=56145978]
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("3_j8duf")
+audio = ExtResource("7_dr2jp")
+metadata/_custom_type_script = "uid://bwneeloy72gox"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DamageArea" unique_id=538108692]
+position = Vector2(0, -32.5)
+shape = SubResource("RectangleShape2D_enn2k")
+debug_color = Color(0, 0.6, 0.69803923, 0)

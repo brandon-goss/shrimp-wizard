@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://bidg4au0fu1i0"]
+
+[ext_resource type="Texture2D" uid="uid://co32vq5gbahy0" path="res://levels/props/sprites/Props.png" id="1_ox5t1"]
+[ext_resource type="Script" uid="uid://c72vbhjiwdf1k" path="res://levels/props/scripts/grass.gd" id="1_y4y5g"]
+
+[sub_resource type="Animation" id="Animation_y4y5g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_th316"]
+resource_name = "default"
+length = 2.6
+loop_mode = 1
+step = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.33333334, 0.6666667, 1, 1.3333334, 1.6666666, 2, 2.3333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(5, 0), Vector2i(6, 0), Vector2i(7, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lu0y0"]
+_data = {
+&"RESET": SubResource("Animation_y4y5g"),
+&"default": SubResource("Animation_th316")
+}
+
+[node name="Grass" type="Node2D" unique_id=913870393]
+script = ExtResource("1_y4y5g")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=749403]
+position = Vector2(0, -32)
+texture = ExtResource("1_ox5t1")
+hframes = 40
+vframes = 15
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1035757087]
+libraries/ = SubResource("AnimationLibrary_lu0y0")
+autoplay = &"default"
